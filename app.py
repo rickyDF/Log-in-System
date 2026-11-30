@@ -5,17 +5,13 @@ from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
 
-# Secret key for sessions (development only)
 app.secret_key = "my_login_system_secret_key"
 
-# Database connection
 def get_db_connection():
     conn = sqlite3.connect("users.db")
     conn.row_factory = sqlite3.Row
     return conn
 
-
-# Create database table
 def create_database():
     conn = get_db_connection()
 
@@ -31,7 +27,7 @@ def create_database():
     conn.close()
 
 
-# Login Page
+# Login
 @app.route("/")
 def home():
     if "user_id" in session:
@@ -40,7 +36,7 @@ def home():
     return render_template("login.html")
 
 
-# Registration Page
+# Register
 @app.route("/register", methods=["GET", "POST"])
 def register():
 
@@ -114,7 +110,7 @@ def login():
     return redirect(url_for("home"))
 
 
-# Dashboard Page
+# Dashboard
 @app.route("/dashboard")
 def dashboard():
 
